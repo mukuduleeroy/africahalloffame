@@ -1,7 +1,8 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { Award, ChevronRight, Menu } from "lucide-react";
+import Image from "next/image";
+import { ChevronRight, Menu } from "lucide-react";
 import { motion, type HTMLMotionProps, type Variants } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
@@ -70,10 +71,15 @@ function HeroNav({ className, ...props }: ComponentPropsWithoutRef<"header">) {
         aria-label="Primary navigation"
         className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
       >
-        <a href="#" className="flex items-center gap-3 text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]">
-          <span className="flex size-12 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/10">
-            <Award className="size-6" aria-hidden="true" />
-          </span>
+        <a href="#" className="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]">
+          <Image
+            src="/halloffame-logo.png"
+            alt="Africa Hall of Fame"
+            width={72}
+            height={72}
+            priority
+            className="h-14 w-auto object-contain"
+          />
           <span className="sr-only">Africa Hall of Fame home</span>
         </a>
         <div className="hidden items-center gap-8 text-sm font-semibold text-zinc-100 lg:flex">
@@ -106,7 +112,7 @@ function HeroContent({ className, children, ...props }: MotionElementProps<"div"
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className={cn("relative mx-auto flex min-h-screen w-full max-w-7xl items-end px-5 pb-16 pt-28 sm:px-8 lg:px-10", className)}
+      className={cn("relative mx-auto flex min-h-screen w-full max-w-7xl items-center justify-center px-5 pb-24 pt-28 sm:px-8 lg:px-10", className)}
       {...props}
     >
       {children}
@@ -119,7 +125,7 @@ function HeroMontage({ className, ...props }: MotionElementProps<"div">) {
     <motion.div
       variants={fadeUp}
       aria-label="Cinematic montage of African excellence across science, arts, and leadership"
-      className={cn("absolute inset-x-0 top-0 -z-10 mx-auto h-screen min-h-[680px] max-w-[1408px] overflow-hidden bg-[#121212]", className)}
+      className={cn("absolute inset-x-0 top-20 -z-10 mx-auto h-[68vh] min-h-[520px] max-w-[1176px] overflow-hidden bg-[#121212]", className)}
       {...props}
     >
       <motion.div
@@ -127,9 +133,8 @@ function HeroMontage({ className, ...props }: MotionElementProps<"div">) {
         animate={{ scale: [1, 1.025, 1] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_38%,transparent_0%,rgba(18,18,18,0.14)_38%,rgba(18,18,18,0.82)_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(18,18,18,0.22)_0%,rgba(18,18,18,0.08)_52%,#121212_100%)]" />
-      <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(to_bottom,rgba(18,18,18,0.82),rgba(18,18,18,0))]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(18,18,18,0.08),rgba(18,18,18,0.34)_50%,rgba(18,18,18,0.84)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(18,18,18,0.04)_0%,rgba(18,18,18,0.18)_58%,#121212_100%)]" />
     </motion.div>
   );
 }
@@ -140,7 +145,7 @@ function HeroCountdownBadge({ className, ...props }: MotionElementProps<"aside">
       variants={fadeUp}
       aria-label="G.O.A.T. Awards countdown"
       className={cn(
-        "absolute right-5 top-28 hidden items-center gap-3 border border-[#D4AF37]/25 bg-[#121212]/62 px-4 py-3 shadow-[0_0_34px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex lg:right-10",
+        "absolute right-5 top-[7.4rem] hidden items-center gap-3 border border-white/15 bg-[#121212]/50 px-4 py-3 shadow-[0_0_34px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex lg:right-10",
         className,
       )}
       {...props}
@@ -157,7 +162,7 @@ function HeroCopy({ className, children, ...props }: MotionElementProps<"div">) 
   return (
     <motion.div
       variants={staggerContainer}
-      className={cn("mt-auto max-w-5xl text-left", className)}
+      className={cn("mx-auto mt-10 max-w-5xl text-center", className)}
       {...props}
     >
       {children}
@@ -211,10 +216,17 @@ function HeroActions({ className, ...props }: MotionElementProps<"div">) {
     >
       <Button
         size="lg"
-        className="h-14 min-w-56 border-[#D4AF37] bg-[#D4AF37] px-8 text-base font-black uppercase text-[#121212] shadow-[0_0_32px_rgba(212,175,55,0.42)] hover:bg-[#F4D56A] focus-visible:ring-[#D4AF37]/70"
+        className="h-12 min-w-64 border-[#D4AF37] bg-[#D4AF37] px-7 text-sm font-black uppercase text-[#121212] shadow-[0_0_32px_rgba(212,175,55,0.42)] hover:bg-[#F4D56A] focus-visible:ring-[#D4AF37]/70"
       >
-        Nominate now
+        Call for nominations
         <ChevronRight className="size-4" aria-hidden="true" />
+      </Button>
+      <Button
+        size="lg"
+        variant="outline"
+        className="h-12 min-w-52 border-[#D4AF37]/45 bg-[#121212]/35 px-7 text-sm font-black uppercase text-[#F4D56A] hover:border-[#D4AF37] hover:bg-[#D4AF37]/12 hover:text-[#F4D56A] focus-visible:ring-[#D4AF37]/70"
+      >
+        Vote for the G.O.A.T.
       </Button>
     </motion.div>
   );
@@ -228,14 +240,13 @@ function HeroSection() {
         <HeroMontage />
         <HeroCountdownBadge />
         <HeroCopy>
-          <HeroTitle className="sr-only">Africa Hall of Fame</HeroTitle>
-          <HeroKicker className="max-w-4xl text-3xl sm:text-5xl lg:text-6xl">
-            Science &amp; Innovation; Arts &amp; Culture
-          </HeroKicker>
+          <HeroTitle>Africa Hall of Fame:</HeroTitle>
+          <HeroKicker>Uniting Africa&apos;s Great Minds.</HeroKicker>
           <HeroDescription>
-            Science &amp; Innovation | Business &amp; Leadership
+            Celebrating the game-changers, innovators, and legends shaping our
+            continent&apos;s future.
           </HeroDescription>
-          <HeroActions className="justify-start lg:absolute lg:bottom-28 lg:right-10 lg:mt-0" />
+          <HeroActions />
         </HeroCopy>
       </HeroContent>
     </HeroRoot>
