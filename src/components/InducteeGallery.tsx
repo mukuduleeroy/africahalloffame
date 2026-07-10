@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowUpRight, BrainCircuit, Leaf, Play, Search } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Leaf, Play, Search } from "lucide-react";
 import { motion, type HTMLMotionProps, type Variants } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ const fields = ["Science", "Arts", "Business", "Tech", "Finance", "Public Servic
 const inductees = [
   {
     name: "Dr. Aris Thorne",
+    image: "/inductees/aris-thorne.png",
     field: "AI Innovation",
     quote: "The future of Africa is coded by those who refuse to wait.",
     achievement: "Pioneered AI algorithms for agricultural efficiency",
@@ -20,6 +22,7 @@ const inductees = [
   },
   {
     name: "Amina Okonkwo",
+    image: "/inductees/amina-okonkwo.png",
     field: "Cultural Preservation",
     quote: "Memory is infrastructure. We build with what we remember.",
     achievement: "Digitized 80,000 archival works across five regions",
@@ -27,6 +30,7 @@ const inductees = [
   },
   {
     name: "Kofi Mensah",
+    image: "/inductees/kofi-mensah.png",
     field: "Climate Enterprise",
     quote: "Innovation must be measured by the lives it steadies.",
     achievement: "Scaled clean-energy cold storage for rural markets",
@@ -34,6 +38,7 @@ const inductees = [
   },
   {
     name: "Dr. Nadia Selassie",
+    image: "/inductees/nadia-selassie.png",
     field: "Medicine",
     quote: "Care is the continent's most powerful technology.",
     achievement: "Expanded mobile surgical access to remote communities",
@@ -41,6 +46,7 @@ const inductees = [
   },
   {
     name: "Thabo Ndlovu",
+    image: "/inductees/thabo-ndlovu.png",
     field: "Education Technology",
     quote: "A classroom can begin wherever signal and courage meet.",
     achievement: "Built adaptive learning tools in 12 local languages",
@@ -48,6 +54,7 @@ const inductees = [
   },
   {
     name: "Mariam Diop",
+    image: "/inductees/mariam-diop.png",
     field: "Finance",
     quote: "Access is not charity. It is economic architecture.",
     achievement: "Created inclusive credit rails for women-led ventures",
@@ -175,9 +182,18 @@ function PortraitCard({
     >
       <div className={cn("absolute inset-0 bg-gradient-to-br", inductee.accent)} />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgba(255,255,255,0.22),transparent_18%),linear-gradient(to_bottom,transparent_20%,rgba(0,0,0,0.76)_78%)]" />
-      <div className="absolute left-1/2 top-24 flex size-36 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-black/20 text-[#D4AF37] backdrop-blur-sm transition-transform duration-500 group-hover:scale-105">
-        <BrainCircuit className="size-16" aria-hidden="true" />
-      </div>
+      <motion.div
+        layoutId={`inductee-image-${inductee.name}`}
+        className="absolute left-1/2 top-24 -translate-x-1/2"
+      >
+        <Image
+          src={inductee.image}
+          alt={inductee.name}
+          width={144}
+          height={144}
+          className="size-36 rounded-full border border-white/10 object-cover object-top shadow-2xl transition-transform duration-500 group-hover:scale-105"
+        />
+      </motion.div>
       <div className="absolute left-5 top-5 inline-flex items-center gap-2 border border-white/10 bg-black/25 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#F4D56A] backdrop-blur-md">
         <Leaf className="size-3.5" aria-hidden="true" />
         {inductee.field}

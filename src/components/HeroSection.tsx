@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { useState, useEffect, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import Image from "next/image";
 import { ChevronRight, Menu } from "lucide-react";
 import { motion, type HTMLMotionProps, type Variants } from "framer-motion";
@@ -140,6 +140,28 @@ function HeroMontage({ className, ...props }: MotionElementProps<"div">) {
 }
 
 function HeroCountdownBadge({ className, ...props }: MotionElementProps<"aside">) {
+  const [isClient, setIsClient] = useState(false);
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
+
+  useEffect(() => {
+    setIsClient(true);
+
+    const calculateDays = () => {
+      const difference = +new Date("2026-08-08T00:00:00") - +new Date();
+      if (difference > 0) {
+        setDaysLeft(Math.floor(difference / (1000 * 60 * 60 * 24)));
+      } else {
+        setDaysLeft(0);
+      }
+    };
+
+    calculateDays();
+
+    const timer = setInterval(calculateDays, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <motion.aside
       variants={fadeUp}
@@ -150,7 +172,9 @@ function HeroCountdownBadge({ className, ...props }: MotionElementProps<"aside">
       )}
       {...props}
     >
-      <span className="text-4xl font-semibold leading-none text-[#F4D56A]">10</span>
+      <span className="text-4xl font-semibold leading-none text-[#F4D56A]">
+        {isClient && daysLeft !== null ? String(daysLeft).padStart(2, "0") : "10"}
+      </span>
       <span className="max-w-[11rem] text-xs font-semibold uppercase leading-4 text-white">
         Days to go until the G.O.A.T. Awards
       </span>
