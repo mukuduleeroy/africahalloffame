@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+
+import { cn } from "@/lib/utils";
+
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Africa Hall of Fame",
-  description: "Celebrating Africa's great minds and living legends.",
+  description:
+    "Celebrating the game-changers, innovators, and legends shaping our continent's future.",
   icons: {
     icon: "/halloffame-logo.png",
     shortcut: "/halloffame-logo.png",
@@ -22,17 +16,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="scroll-smooth antialiased">
+      <body className={cn("bg-[#121212] font-sans text-white", GeistSans.variable)}>
+        {children}
+      </body>
     </html>
   );
 }
