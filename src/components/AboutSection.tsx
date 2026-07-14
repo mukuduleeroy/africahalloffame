@@ -49,7 +49,7 @@ export default function AboutSection({ className, ...props }: MotionElementProps
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <motion.div variants={fadeUp} className="relative order-last h-80 w-full lg:order-first lg:h-[32rem]">
           <Image
-            src="/about-event.png"
+            src="/about.png"
             alt="A vibrant event at the Africa Hall of Fame"
             fill
             className="rounded-lg object-cover shadow-2xl"
