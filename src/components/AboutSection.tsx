@@ -47,11 +47,16 @@ export default function AboutSection({ className, ...props }: MotionElementProps
       {...props}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <motion.div variants={fadeUp} className="relative order-last h-80 w-full lg:order-first lg:h-[32rem]">
+        <motion.div
+          variants={fadeUp}
+          className="relative order-last h-80 w-full lg:order-first lg:h-[32rem]"
+          style={{ height: "clamp(20rem, 40vw, 32rem)" }}
+        >
           <Image
             src="/about.png"
             alt="A vibrant event at the Africa Hall of Fame"
             fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="rounded-lg object-cover shadow-2xl"
           />
           <div className="absolute inset-0 rounded-lg bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
@@ -68,7 +73,7 @@ export default function AboutSection({ className, ...props }: MotionElementProps
             A Night of <span className="text-[#D4AF37]">Legacy &amp; Inspiration</span>
           </h2>
           <p className="mt-6 text-pretty text-lg leading-8 text-zinc-300">
-            The Africa Hall of Fame is more than an institution; it is a grand celebration of the continent's most influential minds and enduring achievements. Our annual gala brings together pioneers, leaders, and visionaries from every field to honor a legacy of excellence.
+            The Africa Hall of Fame is more than an institution; it is a grand celebration of the continent&apos;s most influential minds and enduring achievements. Our annual gala brings together pioneers, leaders, and visionaries from every field to honor a legacy of excellence.
           </p>
           <p className="mt-4 text-pretty text-lg leading-8 text-zinc-300">
             This prestigious evening is dedicated to storytelling, connection, and inspiration. We spotlight the journeys of our inductees, creating a powerful narrative of African success that resonates across the globe and empowers the next generation of leaders.

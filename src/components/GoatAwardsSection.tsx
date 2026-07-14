@@ -132,7 +132,9 @@ function GalaBackdrop() {
           alt="Africa Hall of Fame"
           width={80}
           height={80}
+          loading="eager"
           className="object-contain"
+          style={{ width: "5rem", height: "5rem" }}
         />
       </div>
     </div>
@@ -182,12 +184,19 @@ function EventCountdown({ className, ...props }: MotionElementProps<"div">) {
   const [timeLeft, setTimeLeft] = useState<{ [key: string]: number }>({});
 
   useEffect(() => {
-    setIsClient(true);
-    const timer = setInterval(() => {
+    const readyTimer = window.setTimeout(() => {
+      setIsClient(true);
+      setTimeLeft(calculateTimeLeft());
+    }, 0);
+
+    const timer = window.setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => {
+      window.clearTimeout(readyTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   const timerComponents = Object.entries(timeLeft);
@@ -388,7 +397,7 @@ const paymentMethods = [
   },
   {
     name: "Mastercard",
-    icon: "/Mastercard-logo.png",
+    icon: "/Mastercard-Logo.png",
     description: "Secure card checkout hosted by Paynow.",
   },
 ];
@@ -417,12 +426,14 @@ function PaymentMethodSelectionView({
         alt="Africa Hall of Fame"
         width={64}
         height={64}
-        className="mx-auto h-16 w-auto"
+        loading="eager"
+        className="mx-auto h-16 w-auto object-contain"
+        style={{ width: "auto", height: "4rem" }}
       />
-      <Dialog.Title className="mt-4 text-xl font-black uppercase tracking-wide text-zinc-900">
+      <Dialog.Title className="mt-3 text-lg font-black uppercase tracking-wide text-zinc-900 sm:mt-4 sm:text-xl">
         Select Your Payment Method
       </Dialog.Title>
-      <div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="my-5 grid grid-cols-2 gap-3 sm:my-6 md:grid-cols-3">
         {paymentMethods.map((method) => {
           const isSelected = selectedMethod === method.name;
           return (
@@ -430,7 +441,7 @@ function PaymentMethodSelectionView({
               key={method.name}
               onClick={() => setSelectedMethod(method.name)}
               className={cn(
-                "rounded-lg border-2 p-4 text-left transition-all",
+                "flex min-h-36 flex-col rounded-lg border-2 p-3 text-left transition-all sm:min-h-40 sm:p-4",
                 isSelected
                   ? "border-[#D4AF37] bg-amber-50"
                   : "border-zinc-200 bg-white hover:border-zinc-400",
@@ -441,17 +452,25 @@ function PaymentMethodSelectionView({
                 alt={method.name}
                 width={120}
                 height={30}
-                className="h-6 w-auto object-contain"
                 className={cn(
                   "h-6 w-auto object-contain",
                   (method.name === "EcoCash" ||
                     method.name === "Visa" ||
                     method.name === "Innbucks") &&
-                    "h-8",
+                    "h-7 sm:h-8",
                 )}
+                style={{
+                  width: "auto",
+                  height:
+                    method.name === "EcoCash" ||
+                    method.name === "Visa" ||
+                    method.name === "Innbucks"
+                      ? "clamp(1.75rem, 7vw, 2rem)"
+                      : "1.5rem",
+                }}
               />
-              <h3 className="mt-2 text-sm font-bold text-zinc-900">{method.name}</h3>
-              <p className="mt-1 text-xs text-zinc-500">{method.description}</p>
+              <h3 className="mt-3 text-sm font-bold leading-5 text-zinc-900">{method.name}</h3>
+              <p className="mt-1 text-xs leading-4 text-zinc-500">{method.description}</p>
             </button>
           );
         })}
@@ -472,10 +491,10 @@ function PaymentMethodSelectionView({
           <span className="font-bold">Package:</span> {pack.name} ({pack.price})
         </p>
       </div>
-      <div className="mt-8 flex flex-col-reverse gap-4 sm:flex-row">
+      <div className="mt-6 flex flex-col-reverse gap-3 sm:mt-8 sm:flex-row sm:gap-4">
         <button
           onClick={onBack}
-          className="flex h-12 items-center justify-center rounded-md border border-zinc-300 bg-transparent px-7 text-sm font-black uppercase text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500"
+          className="flex h-12 w-full items-center justify-center rounded-md border border-zinc-300 bg-transparent px-5 text-sm font-black uppercase text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 sm:w-auto sm:px-7"
         >
           Back
         </button>
@@ -483,7 +502,7 @@ function PaymentMethodSelectionView({
           size="lg"
           onClick={onProceed}
           disabled={!identifier || !selectedMethod}
-          className="h-12 flex-1 rounded-md border-[#D4AF37] bg-[#D4AF37] px-7 text-sm font-black uppercase text-[#121212] shadow-sm hover:bg-[#F4D56A] focus-visible:ring-[#D4AF37]/70 disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-12 w-full flex-1 rounded-md border-[#D4AF37] bg-[#D4AF37] px-5 text-sm font-black uppercase text-[#121212] shadow-sm hover:bg-[#F4D56A] focus-visible:ring-[#D4AF37]/70 disabled:cursor-not-allowed disabled:opacity-50 sm:px-7"
         >
           Proceed to Confirmation
         </Button>
@@ -510,7 +529,9 @@ function PaymentConfirmationView({
         alt="Africa Hall of Fame"
         width={64}
         height={64}
-        className="mx-auto h-16 w-auto"
+        loading="eager"
+        className="mx-auto h-16 w-auto object-contain"
+        style={{ width: "auto", height: "4rem" }}
       />
       <Dialog.Title className="mt-2 text-center text-lg font-bold uppercase text-zinc-600">
         Africa&apos;s G.O.A.T. Awards | Secure Your Seat
@@ -599,7 +620,7 @@ export default function GoatAwardsSection() {
           <Dialog.Backdrop className="fixed inset-0 bg-stone-800/70 backdrop-blur-sm transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
           <Dialog.Popup
             className={cn(
-              "fixed left-1/2 top-1/2 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg p-6 shadow-2xl shadow-black/50 transition-[scale,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+              "fixed left-1/2 top-1/2 max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg p-4 shadow-2xl shadow-black/50 transition-[scale,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:w-[calc(100vw-2rem)] sm:p-6",
               paymentStep === "details"
                 ? "border border-[#D4AF37]/40 bg-[#181511] text-white"
                 : "border-2 border-[#D4AF37] bg-white text-zinc-800",

@@ -76,7 +76,7 @@ const Twitter = (props: React.ComponentProps<"svg">) => (
 const social = [
   { name: "Twitter", href: "#", icon: Twitter },
   { name: "Instagram", href: "#", icon: Instagram },
-  { name: "Facebook", href: "#", icon: Facebook }
+  { name: "Facebook", href: "#", icon: Facebook },
 ];
 
 export default function Footer() {
@@ -86,97 +86,96 @@ export default function Footer() {
       className="relative border-t border-white/10 bg-[#0A0A0A] px-5 py-16 text-white sm:px-8 lg:px-10"
     >
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/20 to-transparent" />
-      <div className="mx-auto max-w-7xl">
-        <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-          <div className="space-y-8">
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.75fr_0.75fr_1.35fr] lg:gap-12">
+          <div className="max-w-sm space-y-6 sm:col-span-2 lg:col-span-1">
             <Image
               src="/halloffame-logo.png"
               alt="Africa Hall of Fame"
               width={80}
               height={80}
+              loading="eager"
               className="h-16 w-auto object-contain"
+              style={{ width: "auto", height: "4rem" }}
             />
             <p className="text-sm leading-6 text-zinc-300">
-              Celebrating the game-changers, innovators, and legends shaping our continent's future.
+              Celebrating the game-changers, innovators, and legends shaping our continent&apos;s future.
             </p>
-            <div className="flex space-x-6">
+            <div className="flex gap-5">
               {social.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-zinc-400 hover:text-[#F4D56A]"
+                  className="flex size-10 items-center justify-center border border-white/10 bg-white/[0.03] text-zinc-400 transition-colors hover:border-[#D4AF37]/45 hover:text-[#F4D56A]"
                 >
                   <span className="sr-only">{item.name}</span>
-                  <item.icon className="h-6 w-6" aria-hidden="true" />
+                  <item.icon className="size-5" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
-          <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div>
-                <h3 className="text-sm font-semibold leading-6 text-white">Company</h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {footerNav.company.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        className="text-sm leading-6 text-zinc-300 hover:text-[#F4D56A]"
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-10 md:mt-0">
-                <h3 className="text-sm font-semibold leading-6 text-white">Legal</h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {footerNav.legal.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        className="text-sm leading-6 text-zinc-300 hover:text-[#F4D56A]"
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div>
-                <h3 className="text-sm font-semibold leading-6 text-white">Subscribe</h3>
-                <p className="mt-6 text-sm text-zinc-300">
-                  Get the latest news and updates from the Africa Hall of Fame.
-                </p>
-                <form className="mt-6 flex max-w-md gap-x-4">
-                  <label htmlFor="email-address" className="sr-only">
-                    Email address
-                  </label>
-                  <input
-                    id="email-address"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    className="min-w-0 flex-auto border border-white/20 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-[#D4AF37] sm:text-sm sm:leading-6"
-                    placeholder="Enter your email"
-                  />
-                  <Button
-                    type="submit"
-                    className="flex-none border-[#D4AF37] bg-[#D4AF37] text-[#121212] hover:bg-[#F4D56A] focus-visible:ring-[#D4AF37]/70"
+
+          <nav aria-label="Company links">
+            <h3 className="text-sm font-semibold leading-6 text-white">Company</h3>
+            <ul role="list" className="mt-4 space-y-3 sm:mt-6">
+              {footerNav.company.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    className="text-sm leading-6 text-zinc-300 transition-colors hover:text-[#F4D56A]"
                   >
-                    Subscribe
-                  </Button>
-                </form>
-              </div>
-            </div>
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Legal links">
+            <h3 className="text-sm font-semibold leading-6 text-white">Legal</h3>
+            <ul role="list" className="mt-4 space-y-3 sm:mt-6">
+              {footerNav.legal.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    className="text-sm leading-6 text-zinc-300 transition-colors hover:text-[#F4D56A]"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="sm:col-span-2 lg:col-span-1">
+            <h3 className="text-sm font-semibold leading-6 text-white">Subscribe</h3>
+            <p className="mt-4 max-w-md text-sm leading-6 text-zinc-300 sm:mt-6">
+              Get the latest news and updates from the Africa Hall of Fame.
+            </p>
+            <form className="mt-5 flex w-full max-w-md flex-col gap-3 sm:mt-6 sm:flex-row">
+              <label htmlFor="email-address" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="email-address"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                className="h-12 min-w-0 flex-1 border border-white/20 bg-white/5 px-3.5 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#D4AF37] sm:text-sm"
+                placeholder="Enter your email"
+              />
+              <Button
+                type="submit"
+                className="h-12 w-full flex-none border-[#D4AF37] bg-[#D4AF37] px-6 font-black uppercase text-[#121212] hover:bg-[#F4D56A] focus-visible:ring-[#D4AF37]/70 sm:w-auto"
+              >
+                Subscribe
+              </Button>
+            </form>
           </div>
         </div>
-        <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 lg:mt-24">
-          <p className="text-xs leading-5 text-zinc-400">
+        <div className="mt-12 border-t border-white/10 pt-8 sm:mt-16">
+          <p className="text-center text-xs leading-5 text-zinc-400 sm:text-left">
             &copy; {new Date().getFullYear()} Africa Hall of Fame. All rights reserved.
           </p>
         </div>

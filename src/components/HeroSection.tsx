@@ -78,7 +78,9 @@ function HeroNav({ className, ...props }: ComponentPropsWithoutRef<"header">) {
             width={72}
             height={72}
             priority
+            loading="eager"
             className="h-14 w-auto object-contain"
+            style={{ width: "auto", height: "3.5rem" }}
           />
           <span className="sr-only">Africa Hall of Fame home</span>
         </a>
@@ -144,8 +146,6 @@ function HeroCountdownBadge({ className, ...props }: MotionElementProps<"aside">
   const [daysLeft, setDaysLeft] = useState<number | null>(null);
 
   useEffect(() => {
-    setIsClient(true);
-
     const calculateDays = () => {
       const difference = +new Date("2026-08-08T00:00:00") - +new Date();
       if (difference > 0) {
@@ -155,11 +155,17 @@ function HeroCountdownBadge({ className, ...props }: MotionElementProps<"aside">
       }
     };
 
-    calculateDays();
+    const readyTimer = window.setTimeout(() => {
+      setIsClient(true);
+      calculateDays();
+    }, 0);
 
-    const timer = setInterval(calculateDays, 1000);
+    const timer = window.setInterval(calculateDays, 1000);
 
-    return () => clearInterval(timer);
+    return () => {
+      window.clearTimeout(readyTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   return (

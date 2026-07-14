@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Cpu, Feather, Gavel, type LucideIcon } from "lucide-react";
+import { Cpu, Feather, Gavel } from "lucide-react";
 import { motion, type HTMLMotionProps, type Variants } from "framer-motion";
 
 import { cn } from "@/lib/utils";
